@@ -1,0 +1,12 @@
+Darwin arm64
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+Python 3.9.6
+
+O2:
+96 проверок независимым аффинным эталоном: OK
+
+ASan + UBSan:
+96 проверок независимым аффинным эталоном: OK
