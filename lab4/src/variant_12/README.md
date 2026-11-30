@@ -122,4 +122,4 @@ python3 main.py verify <Qx> <Qy> <msg_hex> <r||s>
 
 ## Что сдавать
 
-Ветка `lab-4-asavets` в личном форке, Pull Request `[Лаб 4] Осовец Арсений — Вариант 12` в `main` основного репозитория. Отчёт — `lab4/rep/variant_12/Лаб4.pdf`.
+Ветка `lab-4-yaroma-resubmit` в личном форке, Pull Request `[Лаб 4] Ярома Артём — Вариант 12` в `main` основного репозитория. Отчёт — `lab4/rep/variant_12/Лаб4.pdf`.
