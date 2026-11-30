@@ -1,0 +1,35 @@
+ЛР №4, вариант 4. EdDSA (Ed25519), кривая Эдвардса, проективные координаты, CSWAP
+p  = 7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed
+q  = 1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed
+Gx = 216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51a
+Gy = 6666666666666666666666666666666666666666666666666666666666666658
+
+Сравнение точек
+G и (4X, 4Y, 4Z): True
+G и (4X, 4Y, 2Z): False
+G и 2G различаются: True
+
+ECDH, Ed25519
+QA.x = 560da0fc1f88f38e967fb5c8c306ba2f6f17057d400ec69638987671acd021fb
+QA.y = 05e438dd05090feb383b9a1b4a156a01ccc1975225d1a41b3d65466bea32b0ac
+QB.x = 64898b051047174fe0e648da64823e8012af5449d1cb890552ecc9a826ad9d91
+QB.y = 285cdb7e2d34de801a96dc3424c2138704ba13f00e3ef8f5bfac0ac0944d6d46
+KA.x = 7709a31d0c2dd18aeedbd5558219879a8bbfed88c2d47ab26aa8b7cc472e5042
+KB.x = 7709a31d0c2dd18aeedbd5558219879a8bbfed88c2d47ab26aa8b7cc472e5042
+Общий секрет совпал: True
+
+ЭЦП Ed25519, тестовый вектор RFC 8032 (TEST 2)
+seed = 4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb 
+A    = 3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c 
+M    = 72
+R    = 92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da 
+S    = 085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00
+Исходная подпись принята: True
+S после изменения первого байта (XOR 01):
+      095ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00
+Искажённая подпись принята: False
+
+Анализ времени: число операций в скалярном умножении
+k = 1           лестница: add=256, double=256 | Double-and-Add: add=1, double=1
+k = 2^255 - 1   лестница: add=256, double=256 | Double-and-Add: add=255, double=255
+k = q - 1        лестница: add=256, double=256 | Double-and-Add: add=72, double=253
