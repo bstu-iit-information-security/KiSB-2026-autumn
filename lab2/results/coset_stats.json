@@ -1,0 +1,20 @@
+{
+  "1": {
+    "total": 10,
+    "detected": 3,
+    "corrected": 7,
+    "avg_time_ms": 0.0037
+  },
+  "2": {
+    "total": 45,
+    "detected": 39,
+    "corrected": 6,
+    "avg_time_ms": 0.0026
+  },
+  "3": {
+    "total": 120,
+    "detected": 118,
+    "corrected": 2,
+    "avg_time_ms": 0.0027
+  }
+}
