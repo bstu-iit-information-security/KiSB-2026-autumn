@@ -1,0 +1,44 @@
+=== 0. Проверка базовой точки и порядка ===
+G на кривой: True
+q*G == O   : True
+G:
+x=216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51a
+y=6666666666666666666666666666666666666666666666666666666666666658
+
+=== 1. Тест CSWAP ===
+b=0: (43690, 21845) | b=1: (21845, 43690)
+
+=== 2. SecureMultiply == обычное умножение ===
+5 случайных скаляров: OK
+граничные скаляры (0, 1, 2, q-1, q, 2^255-1): OK
+
+=== 3. Число операций не зависит от ключа ===
+k = 0                        secure: 512 add()   обычный double-and-add: 0 add()
+k = 1                        secure: 512 add()   обычный double-and-add: 2 add()
+k = 2^255-1 (все единицы)    secure: 512 add()   обычный double-and-add: 510 add()
+k = 2^254 (одна единица)     secure: 512 add()   обычный double-and-add: 256 add()
+k = случайный                secure: 512 add()   обычный double-and-add: 378 add()
+
+=== 4. ECDH (Алиса и Боб) ===
+Q_A: fa49d9557086a6e926b18b13c1ca2dae93bbe0fee65b38be76f6c76aa02623b4
+Q_B: e0b4897a7e3ac32dce73ec7714c82c5471bbc309a11f83babc285e12191a1ed4
+K_Alice: 644be07668916cd96d451aca5a421d4789a70942d2df3463ffa0ce01ef3868b7
+K_Bob  : 644be07668916cd96d451aca5a421d4789a70942d2df3463ffa0ce01ef3868b7
+Секреты совпадают: True
+
+=== 5. RFC 8032 тестовые векторы ===
+Вектор 1: pub совпал=True, подпись совпала=True, verify=True
+Вектор 2: pub совпал=True, подпись совпала=True, verify=True
+
+=== 6. Цикл «подпись-проверка» ===
+Открытый ключ A: 1fdb042aa5b41cb3478cf0da5fa46ebe56eda78b83641333780b5ec239ed5e42
+M[  0 байт] R=c20b1046af39932b...  S=7e8dec4e512df6db...  verify=True
+M[  3 байт] R=0d5c21cb09090d60...  S=b3a274c01292360c...  verify=True
+M[ 17 байт] R=1149e8768cf50f93...  S=63f5acf85ad360ed...  verify=True
+M[256 байт] R=4c17e0904e751d68...  S=c861aec64d4afac8...  verify=True
+
+=== 7. Искажение одного байта ===
+Оригинал              : True
+Изменён 1 байт в S    : False
+Изменён 1 байт в R    : False
+Изменено сообщение    : False
